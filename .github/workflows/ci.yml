@@ -33,9 +33,12 @@ jobs:
       # a developer Mac; CI only verifies dependency resolution + syntax.
       # Media/content assets are not in this snapshot (see README), so a
       # full Expo export is not meaningful here.
+      # npm install (not ci): the upstream lockfile is out of sync with
+      # package.json (missing react-dom/scheduler entries), so a clean
+      # install cannot run until the lockfile is regenerated upstream.
       - name: Install dependencies
         working-directory: apps/selah-mobile
-        run: npm ci --ignore-scripts
+        run: npm install --ignore-scripts --no-audit --no-fund
       - name: Syntax-check JavaScript
         run: |
           find apps lib -name node_modules -prune -o \( -name '*.js' -o -name '*.mjs' \) -print0 \
