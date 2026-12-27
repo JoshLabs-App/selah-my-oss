@@ -1,0 +1,29 @@
+.aider*
+.DS_Store
+**/.DS_Store
+
+# Dependencies & local tooling
+**/node_modules/
+**/.expo/
+**/.gradle/
+**/DerivedData/
+
+# Env / secrets
+.env
+.env*.local
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+**/keystore.properties
+**/*.jks
+**/upload.keystore
+
+# Build artifacts
+**/*.ipa
+**/*.aab
+**/dist/
+**/build/
+**/ios/build/
+**/ios/Pods/
+**/android/build/
+**/android/app/build/

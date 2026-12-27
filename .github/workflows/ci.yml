@@ -1,0 +1,46 @@
+# CI for the open-source snapshot.
+# Content data (translations, datasets, media) is intentionally not in this
+# repository, so CI verifies what the snapshot can verify on its own:
+# dependency resolution, syntax/compile checks and JSON validity.
+# No secrets are used anywhere in this workflow, so fork pull requests run
+# the exact same checks; never switch this to pull_request_target with secrets.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/selah-mobile/package-lock.json
+      # --ignore-scripts: postinstall applies local native patches meant for
+      # a developer Mac; CI only verifies dependency resolution + syntax.
+      # Media/content assets are not in this snapshot (see README), so a
+      # full Expo export is not meaningful here.
+      - name: Install dependencies
+        working-directory: apps/selah-mobile
+        run: npm ci --ignore-scripts
+      - name: Syntax-check JavaScript
+        run: |
+          find apps lib -name node_modules -prune -o \( -name '*.js' -o -name '*.mjs' \) -print0 \
+            | xargs -0 -r -n 50 node --check
+      - name: Validate JSON
+        run: |
+          find . -name node_modules -prune -o -name '*.json' -print0 \
+            | xargs -0 -r python3 -c "import json,sys; [json.load(open(f)) for f in sys.argv[1:]]"

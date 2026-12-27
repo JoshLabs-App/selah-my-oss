@@ -1,0 +1,20 @@
+# gitleaks config: extend defaults, allowlist verified false positives only.
+# - ACHIEVEMENT_*_KEY / SOUND_ENABLED_KEY / LEDGER_KEY are localStorage key
+#   names (e.g. "askbible.achievements.ledger.v1"), not credentials.
+# - The eyJ... strings in native tests are fake JWT fixtures ({"sub":"A"}).
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "localStorage key names and fake test JWT fixtures"
+regexTarget = "line"
+regexes = [
+  '''(ACHIEVEMENT_SOUND_KEY|ACHIEVEMENTS_LEDGER_KEY|SOUND_ENABLED_KEY|LEDGER_KEY|STORAGE_KEY|APP_IMMERSIVE_STORAGE_KEY|VOTE_KEY|SENT_KEY|soundEnabledKey|ledgerKey)\s*=''',
+  '''eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiJBIn0\.''',
+]
+
+[[allowlists]]
+description = "CocoaPods lockfile checksums are not credentials"
+paths = ['''Podfile\.lock$''']
