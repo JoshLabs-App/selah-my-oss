@@ -1,12 +1,17 @@
-# Selah.my (open-source snapshot)
+# Selah.my 
+
+> **Main development repository / 开发主仓（2026-12-27 迁移定版）** — formerly `selah-my-oss`, now `JoshLabs-App/selah-my`. The private archive is `selah-my-old` (frozen backup, full history + content data). This repo is code + empty structure only: B-class content (lesson/scripture text, BGM/music tracks, art packs) is never committed here — the Gate workflow (gitleaks + content check) enforces it.
+>
+> 本仓为开发主仓（原 `selah-my-oss`）；私有仓 `selah-my-old` 为冻结备份。本仓只含代码与空结构，B 类内容（讲义/经文/BGM/美术）绝不入仓，Gate 门禁自动拦截。
+
 
 Selah is a calm-style rest app: an Expo / React Native mobile app
 (`apps/selah-mobile`) plus the shared TypeScript library it builds on
 (`lib/` — reading, music, nature, prayer and shell logic).
 
-This repository is a clean, single-commit snapshot of the **code only**,
+This repository is a open-source main repository (**code only**),
 published under AGPL-3.0. It contains no history from the private
-development repository.
+archive repository.
 
 ## What is NOT in this repository
 
